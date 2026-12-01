@@ -73,6 +73,24 @@ networks:
 
 services:
 
+  # ---------------- Student attack box ----------------
+  kali:
+    build: ./services/kali
+    container_name: kali
+    hostname: kali
+    tty: true
+    stdin_open: true
+    volumes:
+      - ./recon-ng-data:/root/.recon-ng
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    depends_on:
+      - router
+    networks:
+      dmz:
+        ipv4_address: 10.60.10.50
+
   # ---------------- Router / firewall ----------------
   router:
     build: ./services/router
@@ -91,22 +109,6 @@ services:
         ipv4_address: 10.60.30.254
       management:
         ipv4_address: 10.60.40.254
-
-  # ---------------- Student attack box ----------------
-  kali:
-    build: ./services/kali
-    container_name: kali
-    hostname: kali
-    tty: true
-    stdin_open: true
-    cap_add:
-      - NET_RAW
-      - NET_ADMIN
-    depends_on:
-      - router
-    networks:
-      dmz:
-        ipv4_address: 10.60.10.50
 
   # ---------------- DMZ ----------------
   web01:

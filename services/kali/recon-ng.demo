@@ -1,0 +1,27 @@
+workspaces create demo
+workspaces load demo     
+marketplace refresh
+marketplace search domains-hosts  
+marketplace install recon/domains-hosts/certificate_transparency
+marketplace install recon/domains-hosts/hackertarget
+marketplace install recon/hosts-hosts/resolve
+marketplace install reporting/html
+
+db insert domains
+exemple.com
+exemple domain          
+modules load recon/domains-hosts/certificate_transparency
+info                              
+run
+show hosts                        
+
+modules load recon/domains-hosts/hackertarget
+run                               
+modules load recon/hosts-hosts/resolve
+run                               
+dashboard                         
+
+modules load reporting/html
+options set CREATOR "Bob"
+options set CUSTOMER "Alice"
+run                           
