@@ -11,10 +11,12 @@
 FROM debian:12-slim
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends iptables iproute2 && \
+    apt-get install -y --no-install-recommends iptables iproute2 \
+    tcpdump iputils-ping && \
     rm -rf /var/lib/apt/lists/*
 
 COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+COPY firewall.sh /firewall.sh
+RUN chmod +x /entrypoint.sh /firewall.sh
 
 ENTRYPOINT ["/entrypoint.sh"]

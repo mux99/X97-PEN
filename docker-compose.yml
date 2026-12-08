@@ -70,6 +70,11 @@ networks:
     ipam:
       config:
         - subnet: 10.60.40.0/24
+  external:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.60.50.0/24
 
 services:
 
@@ -85,35 +90,15 @@ services:
     cap_add:
       - NET_RAW
       - NET_ADMIN
-    depends_on:
-      - router
     networks:
       dmz:
         ipv4_address: 10.60.10.50
 
   # ---------------- Router / firewall ----------------
-  router:
-    build: ./services/router
-    container_name: router
-    hostname: router
-    cap_add:
-      - NET_ADMIN
-    sysctls:
-      net.ipv4.ip_forward: 1
-    networks:
-      dmz:
-        ipv4_address: 10.60.10.254
-      corporate:
-        ipv4_address: 10.60.20.254
-      production:
-        ipv4_address: 10.60.30.254
-      management:
-        ipv4_address: 10.60.40.254
-
-  # firewall:
-  #   build: ./services/firewall
-  #   container_name: firewall
-  #   hostname: firewall
+  # router:
+  #   build: ./services/router
+  #   container_name: router
+  #   hostname: router
   #   cap_add:
   #     - NET_ADMIN
   #   sysctls:
@@ -127,6 +112,28 @@ services:
   #       ipv4_address: 10.60.30.254
   #     management:
   #       ipv4_address: 10.60.40.254
+  #     external:
+  #       ipv4_address: 10.60.50.254
+
+  firewall:
+    build: ./services/firewall
+    container_name: firewall
+    hostname: firewall
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv4.ip_forward: 1
+    networks:
+      dmz:
+        ipv4_address: 10.60.10.254
+      corporate:
+        ipv4_address: 10.60.20.254
+      production:
+        ipv4_address: 10.60.30.254
+      management:
+        ipv4_address: 10.60.40.254
+      external:
+        ipv4_address: 10.60.50.254
 
   # ---------------- DMZ ----------------
   web01:
