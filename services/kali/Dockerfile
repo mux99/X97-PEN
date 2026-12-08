@@ -9,10 +9,14 @@ RUN apt-get update && \
         nmap dnsutils whois iputils-ping curl \
         smbclient enum4linux-ng hydra john \
         openssh-client netcat-traditional \
-        subfinder nano man recon-ng\
+        subfinder nano man recon-ng net-tools iproute2\
     && rm -rf /var/lib/apt/lists/*
 
-COPY recon-ng.demo /recon-ng.demo
+COPY demo.rc /demo.rc
+
+COPY add-routes.sh /usr/local/bin/add-routes.sh
+RUN chmod +x /usr/local/bin/add-routes.sh
+ENTRYPOINT ["/usr/local/bin/add-routes.sh"]
 
 WORKDIR /root
 CMD ["sleep", "infinity"]

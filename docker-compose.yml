@@ -99,7 +99,7 @@ services:
     cap_add:
       - NET_ADMIN
     sysctls:
-      - net.ipv4.ip_forward=1
+      net.ipv4.ip_forward: 1
     networks:
       dmz:
         ipv4_address: 10.60.10.254
@@ -109,6 +109,24 @@ services:
         ipv4_address: 10.60.30.254
       management:
         ipv4_address: 10.60.40.254
+
+  # firewall:
+  #   build: ./services/firewall
+  #   container_name: firewall
+  #   hostname: firewall
+  #   cap_add:
+  #     - NET_ADMIN
+  #   sysctls:
+  #     net.ipv4.ip_forward: 1
+  #   networks:
+  #     dmz:
+  #       ipv4_address: 10.60.10.254
+  #     corporate:
+  #       ipv4_address: 10.60.20.254
+  #     production:
+  #       ipv4_address: 10.60.30.254
+  #     management:
+  #       ipv4_address: 10.60.40.254
 
   # ---------------- DMZ ----------------
   web01:
@@ -166,13 +184,13 @@ services:
         ipv4_address: 10.60.20.20
 
   # ---------------- Production LAN ----------------
-  erp-legacy:
-    build: ./services/erp-legacy
-    container_name: erp-legacy
-    hostname: erp-legacy
-    networks:
-      production:
-        ipv4_address: 10.60.30.10
+  # erp-legacy:
+  #   build: ./services/erp-legacy
+  #   container_name: erp-legacy
+  #   hostname: erp-legacy
+  #   networks:
+  #     production:
+  #       ipv4_address: 10.60.30.10
 
   erp-new:
     build: ./services/erp-new
@@ -182,13 +200,13 @@ services:
       production:
         ipv4_address: 10.60.30.11
 
-  ftp01:
-    build: ./services/ftp01
-    container_name: ftp01
-    hostname: ftp01
-    networks:
-      production:
-        ipv4_address: 10.60.30.12
+  # ftp01:
+  #   build: ./services/ftp01
+  #   container_name: ftp01
+  #   hostname: ftp01
+  #   networks:
+  #     production:
+  #       ipv4_address: 10.60.30.12
 
   qc-db:
     build: ./services/qc-db

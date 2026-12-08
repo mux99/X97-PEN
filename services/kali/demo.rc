@@ -6,14 +6,16 @@ marketplace install recon/domains-hosts/certificate_transparency
 marketplace install recon/domains-hosts/hackertarget
 marketplace install recon/hosts-hosts/resolve
 marketplace install reporting/html
+marketplace install domains-companies/whoxy_whois
 
 db insert domains
-exemple.com
-exemple domain          
+ifapme.be
+exemple domain        
+
 modules load recon/domains-hosts/certificate_transparency
 info                              
 run
-show hosts                        
+show hosts
 
 modules load recon/domains-hosts/hackertarget
 run                               

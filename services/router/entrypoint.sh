@@ -1,10 +1,9 @@
 #!/bin/sh
 set -e
 
-echo "[router] enabling IP forwarding"
-sysctl -w net.ipv4.ip_forward=1 >/dev/null
+echo "[firewall] ip_forward=$(cat /proc/sys/net/ipv4/ip_forward)"
 
-echo "[router] flushing any existing rules"
+echo "[firewall] flushing any existing rules"
 iptables -F
 iptables -t nat -F
 
