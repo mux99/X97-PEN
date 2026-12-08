@@ -1,4 +1,12 @@
  FROM nginx:1.25-alpine
+
+ #for conveniance, this is not realistic at all
+RUN apk add --no-cache \
+        nmap nmap-scripts nmap-ncat \
+        bind-tools whois iputils curl \
+        samba-client hydra john \
+        openssh-client netcat-openbsd \
+        nano net-tools iproute2
  
 COPY ssh/sshd-mgmt.conf /tmp/sshd-mgmt.conf
 COPY ssh/banner.txt /etc/ssh/banner.txt
