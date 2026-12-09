@@ -7,6 +7,7 @@ PROD=10.60.30.0/24
 MGMT=10.60.40.0/24
 WEB=10.60.10.10       # web01
 VPN=10.60.10.11       # vpn-gw
+RTR_EXT=10.60.0.254
 
 iptables -F FORWARD
 iptables -t nat -F PREROUTING
