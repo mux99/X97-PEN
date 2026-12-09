@@ -11,17 +11,16 @@ RUN apt-get update && \
 COPY ssh/sshd-mgmt.conf /tmp/sshd-mgmt.conf
 COPY ssh/banner.txt /etc/ssh/banner.txt
 
-RUN apk add --no-cache openssh sudo && \
-    ssh-keygen -A && \
-    adduser -D -s /bin/sh itadmin && \
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends openssh-server sudo && \
+    rm -rf /var/lib/apt/lists/* && \
+    mkdir -p /run/sshd && \
+    useradd -m -s /bin/bash itadmin && \
     echo 'itadmin:Norvantec1979!' | chpasswd && \
-    echo 'root:Norvantec1979!' | chpasswd && \
-    addgroup itadmin wheel && \
-    echo '%wheel ALL=(ALL) ALL' > /etc/sudoers.d/wheel && \
+    echo 'root:Norvantec1979!'    | chpasswd && \
+    usermod -aG sudo itadmin && \
     cat /tmp/sshd-mgmt.conf >> /etc/ssh/sshd_config && \
-    rm /tmp/sshd-mgmt.conf && \
-    printf '#!/bin/sh\n/usr/sbin/sshd\n' > /docker-entrypoint.d/05-sshd.sh && \
-    chmod +x /docker-entrypoint.d/05-sshd.sh
+    rm /tmp/sshd-mgmt.conf
 
 EXPOSE 1194/udp 22
 
