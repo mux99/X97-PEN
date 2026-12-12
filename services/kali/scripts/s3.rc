@@ -1,0 +1,14 @@
+workspaces create demo
+workspaces load demo     
+marketplace refresh
+
+marketplace install import/nmap
+
+shell nmap -PS -p1-1000 10.60.10.10 -oX /root/scan.xml
+modules load import/nmap
+options set FILENAME /root/scan.xml
+run
+show ports
+db query UPDATE ports SET notes='dmz' WHERE notes IS NULL
+
+

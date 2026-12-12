@@ -12,7 +12,7 @@ RUN apt-get update && \
         subfinder nano man recon-ng net-tools iproute2\
     && rm -rf /var/lib/apt/lists/*
 
-COPY demo.rc /demo.rc
+COPY scripts/ /root/demo/
 
 COPY add-routes.sh /usr/local/bin/add-routes.sh
 RUN chmod +x /usr/local/bin/add-routes.sh

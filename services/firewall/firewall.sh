@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-EXT=10.60.0.0/24      # new external network
+EXT=10.60.50.0/24      # new external network
 DMZ=10.60.10.0/24
 CORP=10.60.20.0/24
 PROD=10.60.30.0/24
