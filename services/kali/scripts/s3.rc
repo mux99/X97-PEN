@@ -3,12 +3,22 @@ workspaces load demo
 marketplace refresh
 
 marketplace install import/nmap
+marketplace install recon/domains-hosts/hackertarget
+marketplace install recon/hosts-hosts/resolve
+marketplace install reporting/html
 
-shell nmap -PS -p1-1000 10.60.10.10 -oX /root/scan.xml
+shell nmap -PS -p1-1000 10.60.10.0/24 10.60.20.0/24 10.60.30.0/24 10.60.40.0/24 -oX /root/scan.xml
 modules load import/nmap
 options set FILENAME /root/scan.xml
 run
-show ports
-db query UPDATE ports SET notes='dmz' WHERE notes IS NULL
 
+modules load recon/domains-hosts/hackertarget
+run       
 
+modules load recon/hosts-hosts/resolve
+run   
+
+modules load reporting/html
+options set CREATOR "Bob"
+options set CUSTOMER "Alice"
+run
