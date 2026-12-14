@@ -1,5 +1,3 @@
-version: "3.8"
-
 # -----------------------------------------------------------------
 # Norvantec Precision - PEN course lab
 #
@@ -192,13 +190,13 @@ services:
         ipv4_address: 10.60.20.20
 
   # ---------------- Production LAN ----------------
-  # erp-legacy:
-  #   build: ./services/erp-legacy
-  #   container_name: erp-legacy
-  #   hostname: erp-legacy
-  #   networks:
-  #     production:
-  #       ipv4_address: 10.60.30.10
+  erp-legacy:
+    build: ./services/erp-legacy
+    container_name: erp-legacy
+    hostname: erp-legacy
+    networks:
+      production:
+        ipv4_address: 10.60.30.10
 
   erp-new:
     build: ./services/erp-new
@@ -208,13 +206,13 @@ services:
       production:
         ipv4_address: 10.60.30.11
 
-  # ftp01:
-  #   build: ./services/ftp01
-  #   container_name: ftp01
-  #   hostname: ftp01
-  #   networks:
-  #     production:
-  #       ipv4_address: 10.60.30.12
+  ftp01:
+    build: ./services/ftp01
+    container_name: ftp01
+    hostname: ftp01
+    networks:
+      production:
+        ipv4_address: 10.60.30.12
 
   qc-db:
     build: ./services/qc-db

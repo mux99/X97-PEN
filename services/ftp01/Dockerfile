@@ -3,7 +3,7 @@ FROM debian:12-slim
 RUN apt-get update && \
     apt-get install -y --no-install-recommends vsftpd && \
     rm -rf /var/lib/apt/lists/* && \
-    useradd -m -s /bin/bash operator && \
+    useradd -m -s /bin/bash -g operator operator && \
     echo "operator:Operator2023" | chpasswd && \
     mkdir -p /srv/ftp/cnc-programs && \
     mkdir -p /srv/ftp/pub && \
