@@ -1,0 +1,14 @@
+$TTL 3600
+@   IN  SOA dns01.norvantec.lab. it-admin.norvantec.lab. (
+            2026121501 ; serial
+            3600       ; refresh
+            900        ; retry
+            604800     ; expire
+            3600 )     ; negative TTL
+
+@       IN  NS      dns01.norvantec.lab.
+
+10      IN  PTR     web01.norvantec.lab.
+12      IN  PTR     vpn-gw.norvantec.lab.
+13      IN  PTR     ftp01.norvantec.lab.
+53      IN  PTR     dns01.norvantec.lab.

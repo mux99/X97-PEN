@@ -14,4 +14,4 @@ COPY public-readme.txt /srv/samba/public/readme.txt
 
 EXPOSE 139 445
 
-CMD CMD ["smbd", "-F", "--no-process-group", "--debug-stdout"]
+CMD ["smbd", "-F", "--no-process-group", "--debug-stdout"]

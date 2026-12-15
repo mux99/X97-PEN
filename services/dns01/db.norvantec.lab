@@ -1,0 +1,38 @@
+$TTL 3600
+@   IN  SOA dns01.norvantec.lab. it-admin.norvantec.lab. (
+            2026121502 ; serial
+            3600       ; refresh
+            900        ; retry
+            604800     ; expire
+            3600 )     ; negative TTL
+
+; ---- Domain records ----
+@               IN  NS      dns01.norvantec.lab.
+@               IN  A       10.60.10.10
+; Mail is Microsoft 365 (no on-prem mail server)
+@               IN  MX  0   norvantec-lab.mail.protection.outlook.com.
+@               IN  TXT     "v=spf1 include:spf.protection.outlook.com -all"
+@               IN  TXT     "MS=ms48291736"
+autodiscover    IN  CNAME   autodiscover.outlook.com.
+
+; ---- DMZ ----
+dns01           IN  A       10.60.10.53
+web01           IN  A       10.60.10.10
+www             IN  CNAME   web01
+vpn-gw          IN  A       10.60.10.12
+vpn             IN  CNAME   vpn-gw
+ftp01           IN  A       10.60.10.13
+ftp             IN  CNAME   ftp01
+
+; ---- Internal hosts ----
+; PLANTED FINDING: internal names published in the same zone as the
+; public ones. Invisible to a simple lookup unless you guess the name,
+; fully exposed by a zone transfer.
+dc01            IN  A       10.60.20.10
+fs01            IN  A       10.60.20.11
+print01         IN  A       10.60.20.12
+jump01          IN  A       10.60.20.20
+erp-legacy      IN  A       10.60.30.10
+erp-new         IN  A       10.60.30.11
+qc-db           IN  A       10.60.30.13
+backup01        IN  A       10.60.40.10

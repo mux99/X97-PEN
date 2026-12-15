@@ -1,0 +1,10 @@
+zone "norvantec.lab" {
+    type master;
+    file "/etc/bind/db.norvantec.lab";
+};
+
+// Reverse zone for the DMZ only (that's what students sweep with PTR)
+zone "10.60.10.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.10.60.10";
+};

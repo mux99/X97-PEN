@@ -6,11 +6,14 @@ CORP=10.60.20.0/24
 PROD=10.60.30.0/24
 MGMT=10.60.40.0/24
 WEB=10.60.10.10       # web01
-VPN=10.60.10.11       # vpn-gw
-RTR_EXT=10.60.0.254
+VPN=10.60.10.12       # vpn-gw
+FTP=10.60.10.13       # ftp01
+DNS=10.60.10.53       # dns01
+RTR_EXT=10.60.50.254
 
 iptables -F FORWARD
 iptables -t nat -F PREROUTING
+iptables -t nat -F POSTROUTING
 iptables -P FORWARD DROP
 iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 iptables -A FORWARD -m conntrack --ctstate INVALID -j DROP
@@ -20,9 +23,16 @@ iptables -t nat -A PREROUTING -s $EXT -d $RTR_EXT -p tcp --dport 80   -j DNAT --
 iptables -t nat -A PREROUTING -s $EXT -d $RTR_EXT -p udp --dport 1194 -j DNAT --to-destination $VPN:1194
 iptables -t nat -A PREROUTING -s $EXT -d $RTR_EXT -p tcp --dport 22   -j DNAT --to-destination $WEB:22
 iptables -A FORWARD -s $EXT -m conntrack --ctstate DNAT -j ACCEPT
+
+# Internet -> DMZ: hosts reachable directly (routed, no NAT)
+iptables -A FORWARD -s $EXT -d $DNS -p udp --dport 53 -j ACCEPT
+iptables -A FORWARD -s $EXT -d $DNS -p tcp --dport 53 -j ACCEPT    # TCP: zone transfer
+iptables -A FORWARD -s $EXT -d $FTP -p tcp -m multiport --dports 21,21100:21110 -j ACCEPT
+
 iptables -A FORWARD -s $EXT -j DROP
 
 iptables -t nat -A POSTROUTING -d $EXT ! -s $EXT -j SNAT --to-source $RTR_EXT
+iptables -t nat -A POSTROUTING -s $EXT -d $DMZ -j MASQUERADE
 
 # Inside -> out
 iptables -A FORWARD -s $CORP -d $DMZ -j ACCEPT

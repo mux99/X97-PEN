@@ -92,6 +92,10 @@ services:
     networks:
       external:
         ipv4_address: 10.60.50.2
+    dns:
+      - 10.60.10.53
+    dns_search:
+      - norvantec.lab
 
   # ---------------- Router / firewall ----------------
   router:
@@ -156,6 +160,22 @@ services:
     ports:
       - "127.0.0.100:1194:1194/udp" 
 
+  ftp01:
+    build: ./services/ftp01
+    container_name: ftp01
+    hostname: ftp01
+    networks:
+      dmz:
+        ipv4_address: 10.60.10.13
+
+  dns01:
+    build: ./services/dns01
+    container_name: dns01
+    hostname: dns01
+    networks:
+      dmz:
+        ipv4_address: 10.60.10.53
+
   # ---------------- Corporate LAN ----------------
   dc01:
     build: ./services/dc01
@@ -205,14 +225,6 @@ services:
     networks:
       production:
         ipv4_address: 10.60.30.11
-
-  ftp01:
-    build: ./services/ftp01
-    container_name: ftp01
-    hostname: ftp01
-    networks:
-      production:
-        ipv4_address: 10.60.30.12
 
   qc-db:
     build: ./services/qc-db

@@ -9,7 +9,8 @@ RUN apt-get update && \
         nmap dnsutils whois iputils-ping curl \
         smbclient enum4linux-ng hydra john \
         openssh-client netcat-traditional \
-        subfinder nano man recon-ng net-tools iproute2\
+        subfinder nano man recon-ng net-tools iproute2 \
+        ftp exploitdb \
     && rm -rf /var/lib/apt/lists/*
 
 COPY scripts/ /root/demo/

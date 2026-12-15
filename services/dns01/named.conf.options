@@ -1,0 +1,16 @@
+options {
+    directory "/var/cache/bind";
+
+    listen-on { any; };
+    listen-on-v6 { none; };
+
+    // Authoritative only: the lab is offline, no recursion
+    recursion no;
+    allow-query { any; };
+
+    // PLANTED FINDING: anyone may pull the whole zone (dig AXFR)
+    // Fix to show during the recap: allow-transfer { none; };
+    allow-transfer { any; };
+
+    dnssec-validation no;
+};
